@@ -8,6 +8,7 @@
     <a href="https://github.com/JosephHu04/UniBridge/network/members"><img src="https://img.shields.io/github/forks/JosephHu04/UniBridge?style=for-the-badge&color=blue" alt="Forks"></a>
     <a href="https://github.com/JosephHu04/UniBridge/issues"><img src="https://img.shields.io/github/issues/JosephHu04/UniBridge?style=for-the-badge&color=red" alt="Issues"></a>
     <a href="https://github.com/JosephHu04/UniBridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/JosephHu04/UniBridge?style=for-the-badge" alt="License"></a>
+    <a href="https://github.com/JosephHu04/UniBridge/actions/workflows/ci.yml"><img src="https://github.com/JosephHu04/UniBridge/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   </p>
 
   <p>
