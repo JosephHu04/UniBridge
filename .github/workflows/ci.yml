@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  erb:
+    name: ERB syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile all ERB templates
+        run: ruby -rerb -e 'Dir["app/views/**/*.erb"].each { |f| ERB.new(File.read(f)).src }'
+
+  assets:
+    name: Asset references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 校验 image_url() 引用均指向真实文件
+        run: |
+          python - <<'EOF'
+          import re, pathlib, sys
+          root = pathlib.Path("app/assets/images")
+          bad, checked = [], 0
+          for f in pathlib.Path("app").rglob("*.erb"):
+              txt = f.read_text(encoding="utf-8", errors="ignore")
+              for m in re.finditer(r"image_url\(\s*['\"]([^'\"]+)['\"]\s*\)", txt):
+                  checked += 1
+                  if not (root / m.group(1)).exists():
+                      bad.append(f"{f}: {m.group(1)}")
+          print(f"checked {checked} references, broken: {len(bad)}")
+          for b in bad:
+              print("  " + b)
+          sys.exit(1 if bad else 0)
+          EOF
